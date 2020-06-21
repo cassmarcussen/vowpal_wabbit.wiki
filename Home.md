@@ -1,5 +1,6 @@
 ## Overview
 For the RL Open Source Fest, I worked on Project #3: Parallelized Parsing. Here is the project overview: 
+
 Modern machines often utilize many threads to achieve performance. VW currently uses a single parse thread and a single learner thread, and parsing is often the bottleneck. Extending the parser to support many threads will allow us to better utilize resources.
 
 ## Goals
