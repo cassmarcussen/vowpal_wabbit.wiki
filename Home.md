@@ -3,6 +3,15 @@ This wiki page describes the new features built during work on Project #3: Paral
 
 Modern machines often utilize many threads to achieve performance. VW currently uses a single parse thread and a single learner thread, and parsing is often the bottleneck. Extending the parser to support many threads will allow us to better utilize resources.
 
+## More Information
+To learn more about each feature implemented, refer to the following wiki pages: 
+- [Separate I/O Thread from Parse Threads](Separate-IO-Thread-from-Parse-Threads)
+- [Multithreaded Parser](Multithreaded-Parser)
+
+To learn more about how to use these features, refer to the [User Documentation](User-Documentation) wiki page.
+
+To learn more about the technical details and design decisions of this project, refer to the [Technical Documentation](Technical-Documentation) wiki page.
+
 ## Goals
 - Produce wiki page outlining design and usage (i.e. the Wiki page you are reading currently)
 - Extract parser to standalone component
