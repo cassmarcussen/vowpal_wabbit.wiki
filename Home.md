@@ -16,8 +16,8 @@ Modern machines often utilize many threads to achieve performance. VW currently 
 ## More Information
 To learn more about each feature implemented, refer to the following wiki pages: 
 - [Overview of Features](Overview-of-Features)
-- [Separate I/O Thread from Parse Threads](Separate-IO-Thread-from-Parse-Threads)
-- [Multithreaded Parser](Multithreaded-Parser)
+  * [Separate I/O Thread from Parse Threads](Separate-IO-Thread-from-Parse-Threads)
+  * [Multithreaded Parser](Multithreaded-Parser)
 
 To learn more about how to use these features, refer to the [User Documentation](User-Documentation) wiki page.
 
