@@ -13,7 +13,7 @@ When the parsing component is started from the main method in the VW code, previ
 The following are the main motivations for this change:
 - _Performance:_ With this change, different lines of input can be parsed as examples in parallel. This can result in an increase in performance because of the benefits of parallel threads for timing.
 - _Good design:_ Since the parsing of different lines of input is unrelated between lines, it is good design to allow these processes to take place in parallel when it is unnecessary for them to take place in series.
-- _Giving options to the user:_ Since the user can specify the number of parse threads through the command line option _--num_parse_threads_, this feature gives the user more options in how they specify the execution of the program they run. This gives VW an extra layer of flexibility and customization for the user.
+- _Giving the user more options:_ Since the user can specify the number of parse threads through the command line option _--num_parse_threads_, this feature gives the user more options in how they specify the execution of the program they run. This gives VW an extra layer of flexibility and customization for the user.
 
 ## Diagram of the Input-Parse-Learn Flow - Before and After 
 
