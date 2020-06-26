@@ -5,6 +5,10 @@ This feature involved separating the retrieval and storing of input from the inp
 - _Logical Design:_  Logically, the I/O retrieval and the parsing are two separate components. Therefore, it is best to separate these two parts so they can operate separately.
 - _Performance:_ With this change, the I/O thread and the parse thread can operate in parallel. While input is still being read in from the input file, on another thread, input which has already been read can be parsed.
 
+### Multithreaded Parser
+When the parsing component is started from the main method in the VW code, previously a single thread was created to run the main parse loop and parse the lines of input as examples. However, when the parsing component is now started from main, a vector of threads is created, each of which runs the main parse loop. This vector of threads is of default size 1, and the vector's size can be specified on the command line by the user. The following are the main reasons for this change:
+- hi
+
 ## Diagram of the Input-Parse-Learn Flow - Before and After 
 
 Below is a diagram of the flow of input to parsing to learning in the VW code before and after separating the I/O to its own thread and multithreading the parser.
