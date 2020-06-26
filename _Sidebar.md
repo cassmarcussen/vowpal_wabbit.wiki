@@ -1,5 +1,5 @@
 - [Home](https://github.com/cassmarcussen/vowpal_wabbit/wiki)
-- [Feature Overviews]Feature-Overviews
+- [Feature Overviews](Feature-Overviews)
   - [Separate I/O threads from parse threads](Separate-IO-Thread-from-Parse-Threads)
   - [Multithreaded Parser](Multithreaded-Parser)
 - [User Documentation](User-Documentation)
