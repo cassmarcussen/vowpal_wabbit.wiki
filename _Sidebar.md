@@ -2,5 +2,6 @@
 - [Overview of Features](Overview-of-Features)
   - [Separate I/O threads from parse threads](Separate-IO-Thread-from-Parse-Threads)
   - [Multithreaded Parser](Multithreaded-Parser)
+- [Performance](Performance)
 - [User Documentation](User-Documentation)
 - [Technical Documentation](Technical-Documentation)
