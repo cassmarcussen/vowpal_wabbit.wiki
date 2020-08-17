@@ -21,4 +21,4 @@ The following are the main motivations for this change:
 
 Below is a diagram of the flow of input to parsing to learning in the VW code before and after separating the I/O to its own thread and multithreading the parser.
 
-![Parser Ownership Diagram](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/Before_After%20input_parse_learner%20flow.png)
+![Parser Ownership Diagram](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/Before_After%20input_parse_learner%20flow%202.0.png)
