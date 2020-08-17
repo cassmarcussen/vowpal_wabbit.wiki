@@ -19,6 +19,9 @@ To learn more about each feature implemented, refer to the following wiki pages:
   * [Separate I/O Thread from Parse Threads](Separate-IO-Thread-from-Parse-Threads)
   * [Multithreaded Parser](Multithreaded-Parser)
 
+
+To learn more about performance for different numbers of parse threads, refer to the [Performance](Performance) wiki page
+
 To learn more about how to use these features, refer to the [User Documentation](User-Documentation) wiki page.
 
 To learn more about the technical details and design decisions of this project, refer to the [Technical Documentation](Technical-Documentation) wiki page.
