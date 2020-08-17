@@ -3,6 +3,7 @@ Below is a diagram of the new code structure for the parser and learner componen
 
 ![Diagram of Multithreaded Parser Threads and Learner Thread](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/Multithreaded%20Parse%20_%20Learner%20Thread%20Diagram%202.0.png)
 
-## Visual of Maintaining Datafile Ordering
+## Animation of How Datafile Ordering is Maintained
 Below is a visual of how the ordering of the datafile is preserved. 
-[Add diagram]
+
+![Animation of How Datafile Ordering is Maintained](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/DatafileOrdering.gif)
