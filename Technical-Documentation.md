@@ -13,6 +13,7 @@ The primary reason why we made this design change is because it’s a necessary 
 
 Making this design change has other important secondary benefits. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#separate-io-thread) wiki page to learn more about these benefits, which include performance benefits and modularization of the code related to input reading and parsing.
 
+#### Technical Details and Iterative Improvements
 To accomplish the goal of separating out the I/O thread from the parse threads, we must do the following: 
 - Spawn a thread for reading I/O, for different types of input
 - Add to a shared data structure from the I/O thread
