@@ -4,7 +4,7 @@ This feature involved separating the retrieval and storing of input from the inp
 
 There are three main motivations for this change: 
 - _Compatibility with Multithreaded Parser Change:_ The I/O component must be single-threaded. Since we are multithreading the parser, keeping the I/O retrieval process within the parsing process essentially multithreads the I/O retrieval. Therefore, we pull out I/O retrieval into its own thread.
-- _Logical Design:_  Logically, the I/O retrieval and the parsing are two separate processes. Therefore, it is best to separate these two parts so they can operate separately. With this change, we now also have a clear and small interface between the I/O reader and the parser. We can then change one component with really no impact on other processes
+- _Logical Design:_  Logically, the I/O retrieval and the parsing are two separate processes. Therefore, it is best to separate these two parts so they can operate separately. With this change, we now also have a clear and small interface between the I/O reader and the parser. We can then change one component with really no impact on other processes.
 - _Performance:_ With this change, the I/O thread and the parse thread can operate in parallel. While input is still being read in from the input file, on another thread, input which has already been read can be parsed.
 
 ### Multithreaded Parser
