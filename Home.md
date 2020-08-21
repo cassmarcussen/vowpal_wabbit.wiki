@@ -1,5 +1,5 @@
 ## Overview
-This wiki page describes the new features built during work on Project #3: Parallelized Parsing for the RL Open Source Fest during Summer 2020. Here is the project overview: 
+This wiki page describes the new features built during work on [Project #3: Parallelized Parsing](https://vowpalwabbit.org/rlos_projects.html#3-parallelized-parsing) for the RL Open Source Fest during Summer 2020. Here is the project overview: 
 
 Modern machines often utilize many threads to achieve performance. VW currently uses a single parse thread and a single learner thread, and parsing is often the bottleneck. Extending the parser to support many threads will allow us to better utilize resources.
 
