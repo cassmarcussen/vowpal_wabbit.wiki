@@ -25,6 +25,10 @@ However, this design was later changed to so that the “io lines queue” was b
 
 Making this design change to use a ptr_queue for the “io lines queue” resulted in the performance increase for higher thread numbers we see, which is described in the [Performance wiki page](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Performance).
 
+### Multithreading the Parser Component
+
+### Ensuring the Ordering of the Datafile is Maintained in Example Queue
+
 ## How Each Component Fits Together
 
 ## Details about Functions
