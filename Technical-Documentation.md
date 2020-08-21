@@ -14,9 +14,9 @@ The primary reason why we made this design change is because it’s a necessary 
 Making this design change has other important secondary benefits. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#separate-io-thread) wiki page to learn more about these benefits, which include performance benefits and modularization of the code related to input reading and parsing.
 
 To accomplish the goal of separating out the I/O thread from the parse threads, we must do the following: 
-Spawn a thread for reading I/O, for different types of input
-Add to a shared data structure from the I/O thread
-Read from the shared data structure from the parse threads
+- Spawn a thread for reading I/O, for different types of input
+- Add to a shared data structure from the I/O thread
+- Read from the shared data structure from the parse threads
 
 ## How Each Component Fits Together
 
@@ -27,9 +27,9 @@ The following describes what we need to do to turn our prototype into a fully re
 
 ### Get all 3 input types working efficiently
 As of now, the state of the input types for VW is: 
-Text input: Works and is efficient
-Cache input: Works (as single-threaded) but is not efficient
-JSON input: Not yet supported
+- Text input: Works and is efficient
+- Cache input: Works (as single-threaded) but is not efficient
+- JSON input: Not yet supported
 
 Significant work still must be done to ensure that the cache and JSON input are both supported and efficient.
 
