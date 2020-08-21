@@ -6,7 +6,7 @@ Modern machines often utilize many threads to achieve good performance. Currentl
 
 ## Major Design Changes
 
-#### Separating the I/O Thread from the Parse Threads
+### Separating the I/O Thread from the Parse Threads
 The first goal major design change we made for the Parallelized Parsing project was separating the I/O Thread from the Parse Threads. Before making this design change, the parser component controlled the reading and the parsing of the input. After this change, a separate component now controls the reading of the input, and the parser controls only the parsing of lines of input into examples. The reading of the input is now on a separate thread, which we will call the “I/O Thread”.
 
 The primary reason why we made this design change is because it’s a necessary step in multithreading the parser. This is because, as we multithread the parser, the reading of lines of input from the input file needs to remain single threaded. This is because file I/O in C and C++ is not thread-safe. So, if we implemented a multithreaded I/O reader, we would need to lock the functionality that reads from the input. However, the entire functionality of the I/O reader is reading from the input, so everything would be locked in the functions running in parallel. This replicates the same process of reading lines in series, with added costs and complications because of the locks and thread creation and destruction. Therefore, we must separate out I/O reading into its own thread to avoid this messy, unnecessary situation.
