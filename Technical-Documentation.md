@@ -11,7 +11,7 @@ The first goal major design change we made for the Parallelized Parsing project 
 
 The primary reason why we made this design change is because it’s a necessary step in multithreading the parser. This is because, as we multithread the parser, the reading of lines of input from the input file needs to remain single threaded. This is because file I/O in C and C++ is not thread-safe. So, if we implemented a multithreaded I/O reader, we would need to lock the functionality that reads from the input. However, the entire functionality of the I/O reader is reading from the input, so everything would be locked in the functions running in parallel. This replicates the same process of reading lines in series, with added costs and complications because of the locks and thread creation and destruction. Therefore, we must separate out I/O reading into its own thread to avoid this messy, unnecessary situation.
 
-Making this design change has a lot of other secondary benefits. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#separate-io-thread) wiki page to learn more about these benefits, which include performance benefits and modularization of the code related to input reading and parsing.
+Making this design change has other important secondary benefits. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#separate-io-thread) wiki page to learn more about these benefits, which include performance benefits and modularization of the code related to input reading and parsing.
 
 To accomplish the goal of separating out the I/O thread from the parse threads, we must do the following: 
 Spawn a thread for reading I/O, for different types of input
