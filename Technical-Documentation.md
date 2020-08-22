@@ -51,6 +51,11 @@ For a diagram of the design of this feature, refer to the wiki page on the [Mult
 ## How Each Component Fits Together
 
 ## Details about Functions
+To learn more about the details of functions created and called for the design changes, refer to the following wiki pages: 
+- [Separate IO Thread from Parse Threads](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Separate-IO-Thread-from-Parse-Threads)
+- [Multithreaded Parser](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser)
+
+These pages provide visualizations and a more in-depth overview of the specific processes executed for each of these design changes.
 
 ## Remaining Technical Problems
 The following describes what we need to do to turn our prototype into a fully realized implementation. Since the goal of the Parallelized Parsing project was to make the parsing process work efficiently in a multithreaded format for text input, some of the work for making an efficient and functional parsing implementation of the cache and JSON input formats was out of the scope of this project and must still be worked on before merging the changes made this summer.
