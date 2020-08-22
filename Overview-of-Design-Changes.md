@@ -1,14 +1,11 @@
-## Diagram of the Input-Parse-Learn Flow - Before and After 
-
-Below is a diagram of the flow of input to parsing to learning in the VW code before and after separating the I/O to its own thread and multithreading the parser.
-
-![Parser Ownership Diagram](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/Before_After%20input_parse_learner%20flow%202.0.png)
-
-As this diagram indicates, in the modifications to VW made for the Parallelized Parsing project, there was an emphasis on modularization, or separating out independent processes into their own modules. In the default case of one parse thread, there is one new thread created in the flow of VW after the modifications made for the project. This is the I/O thread, which reads in lines from the input file in sequence and adds them to an “io lines queue”.
+## Before and After Diagrams of the VW Flow 
+Below is a diagram of the flow of input reading, parsing, and learning in the VW code before and after separating the I/O to its own thread and multithreading the parser. As this diagram indicates, in the modifications to VW made for the Parallelized Parsing project, there was an emphasis on modularization, or separating out independent processes into their own modules. In the default case of one parse thread, there is one new thread created in the flow of VW after the modifications made for the project. This is the I/O thread, which reads in lines from the input file in sequence and adds them to an “io lines queue”.
 
 If the user specifies that VW should use more than one parse thread, then in the ‘after’ diagram, the section labeled “Parsers” will have more than one parse thread, corresponding to the number of parse threads specified to use.
 
 The ML engine, also referred to as the learner, largely remains unmodified, except for the function ```get_example```, which is modified so that the learner must wait for the next example in the “example queue” to be parsed before using it to learn.
+
+![Parser Ownership Diagram](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/Before_After%20input_parse_learner%20flow%202.0.png)
 
 ## Motivations for the Design Changes
 
