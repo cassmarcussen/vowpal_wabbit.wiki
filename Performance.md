@@ -22,4 +22,4 @@ after, plateau (optimized use of resources, can't get better perf)
 
 
 ## Notes about Hardware Specifications for Performance Metrics
-The chart and comments about Performance are all based on performance metrics taken from a computer with the following hardware specifications: Mac 10.14.6 with 4 physical cores, 8 logical cores
+The chart and comments about Performance are all based on performance metrics taken from a computer with the following hardware specifications: Mac 10.14.6 with 4 physical cores, 8 logical cores.
