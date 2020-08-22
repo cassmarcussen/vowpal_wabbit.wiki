@@ -32,6 +32,17 @@ This design change was motivated primarily by performance. Vowpal Wabbit is know
 
 This design change also has arguable benefits for design, since it follows the principle of modularizing the code so that separate components and processes are logically separated. It also gives the user more choice, allowing Vowpal Wabbit to be used flexibly and to their preferences. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#multithreaded-parser) wiki page to learn more about these benefits.
 
+#### Technical Details and Design
+To accomplish the goal of separating out the I/O thread from the parse threads, we must do the following: 
+- Spawn threads for parse jobs, based on a command-line option
+- Communicate between the I/O, parser, and learner threads (in terms of waiting for processes that each thread depends on)
+- Ensure original ordering in datafile is preserved
+
+The first of these steps required changing the functions that create and destroy the parse threads, so that a vector of parse threads is used for the parsing component of VW instead of a single parse thread. The second of these steps required the careful use of condition variables, locks, and mutexes.
+
+The third of these steps, ensuring the original ordering of the datafile is preserved, involved a series of thoughtful design decisions. The technical design is described in the section below.
+
+
 ### Ensuring the Ordering of the Datafile is Maintained in Example Queue
 
 ## How Each Component Fits Together
