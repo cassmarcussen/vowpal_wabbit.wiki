@@ -13,7 +13,7 @@ Modern machines often utilize many threads to achieve performance. VW currently 
 - Use all reduce to support multi threaded learning
 - Separate I/O threads from parse threads
 
-## More Information
+## Navigating the Wiki
 To learn more about the technical details and design decisions of this project, refer to the [Technical Documentation](Technical-Documentation) wiki page.
 
 To learn more about each feature implemented, refer to the following wiki pages: 
