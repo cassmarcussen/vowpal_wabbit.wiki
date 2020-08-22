@@ -3,15 +3,14 @@ This wiki page describes the new features built during work on [Project #3: Para
 
 Modern machines often utilize many threads to achieve performance. VW currently uses a single parse thread and a single learner thread, and parsing is often the bottleneck. Extending the parser to support many threads will allow us to better utilize resources.
 
-### Goals
-- Produce wiki page outlining design and usage (i.e. the Wiki page you are reading currently)
-- Extract parser to standalone component
+### Project Goals
+#### Main Goals
+- Separate I/O threads from parse threads (originally a Stretch Goal)
 - Spawn threads for parse jobs
 - Ensure original ordering in datafile is preserved
-### Stretch Goals
-- Lock free synchronization of threads
-- Use all reduce to support multi threaded learning
-- Separate I/O threads from parse threads
+#### Other Goals
+- Produce wiki page outlining design and usage (i.e. the Wiki page you are reading currently)
+- Full-coverage testing for the parallelized parser
 
 ## Navigating the Parallelized Parsing Wiki
 To learn more about the technical details and design decisions of this project, refer to the [Technical Documentation](Technical-Documentation) wiki page.
