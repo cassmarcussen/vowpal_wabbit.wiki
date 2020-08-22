@@ -13,13 +13,12 @@ The reason we see a plateau at 3 to 6 threads in the timing is likely because of
 
 The reason only 4 times were used and averaged to create this chart was because running VW on the input file with 1 million lines of input is cost and time-intensive. However, running VW on this very large input file with 1 million lines of input is the best way to highlight the differences in performance and timing for different numbers of threads. The trade-off between using a very large input file and running VW more times resulted in the decision to run VW 4 times. If we ran VW 50 times on the very large input file, for example, we may see a more natural curve.
 
+#### Hardware Specifications
+The chart and comments about Performance are all based on performance metrics taken from a computer with the following hardware specifications: Mac 10.14.6 with 4 physical cores, 8 logical cores.
+
 ## Description of Performance
 
 write about: 1-2 threads increase + solution
 3-6 threads same perf as baseline
 7-10 threads increase in perf
 after, plateau (optimized use of resources, can't get better perf)
-
-
-## Notes about Hardware Specifications for Performance Metrics
-The chart and comments about Performance are all based on performance metrics taken from a computer with the following hardware specifications: Mac 10.14.6 with 4 physical cores, 8 logical cores.
