@@ -1,6 +1,6 @@
 - [Home](https://github.com/cassmarcussen/vowpal_wabbit/wiki)
 - [Technical Documentation](Technical-Documentation)
-- [Overview of Design Changes](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Design-Changes)
+- [An In-Depth Look at Design Changes](https://github.com/cassmarcussen/vowpal_wabbit/wiki/An-In-Depth-Look-at-Design-Changes)
   - [Separate I/O threads from parse threads](Separate-IO-Thread-from-Parse-Threads)
   - [Multithreaded Parser](Multithreaded-Parser)
 - [Performance](Performance)
