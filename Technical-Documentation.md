@@ -53,7 +53,7 @@ For a diagram of the design of this feature, refer to the wiki page on the [Mult
 ## Details about Functions
 
 ## Remaining Technical Problems
-The following describes what we need to do to turn our prototype into a fully realized implementation. Since the goal of the Parallelized Parsing project was to make the parsing process work efficiently in a multithreaded form for text input, some of the work for making an efficient and functional parsing implementation of the cache and JSON input formats was out of the scope of this project.
+The following describes what we need to do to turn our prototype into a fully realized implementation. Since the goal of the Parallelized Parsing project was to make the parsing process work efficiently in a multithreaded format for text input, some of the work for making an efficient and functional parsing implementation of the cache and JSON input formats was out of the scope of this project.
 
 ### Get all 3 input types working efficiently
 As of now, the state of the input types for VW is: 
