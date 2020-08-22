@@ -4,7 +4,16 @@ Below is a diagram of the flow of input to parsing to learning in the VW code be
 
 ![Parser Ownership Diagram](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/Before_After%20input_parse_learner%20flow%202.0.png)
 
-## Motivations for the New Features
+As this diagram indicates, in the modifications to VW made for the Parallelized Parsing project, there was an emphasis on modularization, or separating out independent processes into their own modules. In the default case of one parse thread, there is one new thread created in the flow of VW after the modifications made for the project. This is the I/O thread, which reads in lines from the input file in sequence and adds them to an “io lines queue”.
+
+If the user specifies that VW should use more than one parse thread, then in the ‘after’ diagram, the section labeled “Parsers” will have more than one parse thread, corresponding to the number of parse threads specified to use.
+
+The ML engine, also referred to as the learner, largely remains unmodified, except for the function ```get_example```, which is modified so that the learner must wait for the next example in the “example queue” to be parsed before using it to learn.
+
+## Motivations for the Design Changes
+
+The abstract for this project gives an overview of the motivations of the project. Refer to the [Technical Documentation - Motivations ](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Technical-Documentation#motivations) section for the abstract. The following content will focus on the motivations for the individual design changes made.
+
 ### Separate I/O Thread
 This feature involved separating the retrieval and storing of input from the input file into its own thread. Previously, this process was encompassed in the single parse thread's flow. 
 
@@ -22,3 +31,10 @@ The following are the main motivations for this change:
   - Better Utilize Resources: Extending the parser to support many threads will allow us to better utilize resources. By parallelizing the parser, the learner can therefore be more efficient at what it does
 - _Good design:_ Since the parsing of different lines of input is unrelated between lines, it is good design to allow these processes to take place in parallel when it is unnecessary for them to take place in series.
 - _Giving the user more options:_ Since the user can specify the number of parse threads through the command line option _--num_parse_threads_, this feature gives the user more options in how they specify the execution of the program they run. This gives VW an extra layer of flexibility and customization for the user.
+
+## Specific Information
+To learn more about the specific processes executed and function calls made, refer to the following sub-wiki pages:
+[Separate IO Thread from Parse Threads](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Separate-IO-Thread-from-Parse-Threads)
+[Multithreaded Parser](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser)
+
+These pages focus on the in-detail specifications of how each of these design changes was implemented. They also include detailed visualizations of how each component works.
