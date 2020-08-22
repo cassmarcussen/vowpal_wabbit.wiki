@@ -58,6 +58,10 @@ Even though the learner must wait for the examples in order, even if later examp
 For an animation of how datafile ordering is maintained, please refer to the wiki page [Multithreaded Parser - Animation of How Datafile Ordering is Maintained](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser#animation-of-how-datafile-ordering-is-maintained).
 
 ## How Each Component Fits Together
+Before the design changes, lines of input from a text input file were read in and parsed by the parsing component of VW. In other words, the single-threaded VW parser contained inside of it a Processing I/O component, which then passed a line of input to the parser it was in. Parsed examples from these lines were added to an “example queue”. On a different thread, the ML engine (otherwise referred to as the learner) would pop examples from the “example queue” and use them to learn.
+
+After the design changes, on a separate I/O thread, lines of input from a text input file are read in and added to an “io lines queue”. On separate parse threads (however many are specified by the user of VW), these lines of input are popped from the “io lines queue”. A slot on the “examples queue” is atomically reserved, and the parse threads parse the lines into examples. On a separate thread, the ML engine pops an example, waits until the example is parsed, and uses this example to learn, for each example.
+
 For a before-and-after diagram of how each component fits together in the reading of input, parsing, and learning, refer to the wiki page [Overview of Design Changes - Diagram of the Input-Parse-Learn Flow](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Design-Changes#diagram-of-the-input-parse-learn-flow---before-and-after).
 
 ## Details about Functions
