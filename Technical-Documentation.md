@@ -23,6 +23,8 @@ In our initial design of this feature, a queue data structure from the standard 
 
 However, this design was later changed to so that the “io lines queue” was built using the ptr_queue data structure implemented in the VW repository. The main reason behind this was performance and avoiding lock contention. When I thought more critically about improving performance in the later stages of working on the Parallelized Parsing project, my mentor ([Peter Chang](https://www.microsoft.com/en-us/research/people/petchang/)) helped me to understand why I was experiencing a performance decrease with my current implementation. We found out that this was due to lock contention taking place in the function that reads features from a line of text input, because of a call it was making to the special pop function I created for the shared “io lines queue”. Using this piece of information, we decided to refactor the code related to the “io lines queue”, removing two classes I had originally created in this implementation and using pre-existing thread-safe data structures in the VW code. 
 
+For a diagram of the design of this feature, refer to the wiki page on [Separating the IO Thread from the Parse Threads](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Separate-IO-Thread-from-Parse-Threads).
+
 Making this design change to use a ptr_queue for the “io lines queue” resulted in the performance increase for higher thread numbers we see, which is described in the [Performance wiki page](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Performance).
 
 ### Multithreading the Parser Component
@@ -42,6 +44,7 @@ The first of these steps required changing the functions that create and destroy
 
 The third of these steps, ensuring the original ordering of the datafile is preserved, involved a series of thoughtful design decisions. The technical design is described in the section below.
 
+For a diagram of the design of this feature, refer to the wiki page on the [Multithreaded Parser](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser).
 
 ### Ensuring the Ordering of the Datafile is Maintained in Example Queue
 
