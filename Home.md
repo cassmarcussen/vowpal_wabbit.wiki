@@ -17,7 +17,7 @@ Modern machines often utilize many threads to achieve performance. VW currently 
 To learn more about the technical details and design decisions of this project, refer to the [Technical Documentation](Technical-Documentation) wiki page.
 
 To learn more about each feature implemented, refer to the following wiki pages: 
-- [Overview of Design Changes](Overview-of-Design-Changes)
+- [An In-Depth Look at Design Changes](An-In-Depth-Look-at-Design-Changes)
   * [Separate I/O Thread from Parse Threads](Separate-IO-Thread-from-Parse-Threads)
   * [Multithreaded Parser](Multithreaded-Parser)
 
