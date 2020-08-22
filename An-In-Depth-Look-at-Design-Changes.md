@@ -29,8 +29,10 @@ The following are the main motivations for this change:
 - _Good design:_ Since the parsing of different lines of input is unrelated between lines, it is good design to allow these processes to take place in parallel when it is unnecessary for them to take place in series.
 - _Giving the user more options:_ Since the user can specify the number of parse threads through the command line option _--num_parse_threads_, this feature gives the user more options in how they specify the execution of the program they run. This gives VW an extra layer of flexibility and customization for the user.
 
-## Navigating the In-Depth Look at Design Changes Section
-To learn more about the specific processes executed and function calls made, refer to the following sub-wiki pages:
+## Navigating the "In-Depth Look at Design Changes" Section
+The wiki pages within the "In-Depth Look at Design Changes" are intended to help users and maintainers learn more about the specific processes executed and function calls made for the components modified for the Parallelized Parsing project.
+
+This section includes the following sub-pages, to assist in learning about each component individually:
 - [Separate IO Thread from Parse Threads](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Separate-IO-Thread-from-Parse-Threads) - this wiki page gives an in-depth look at the design changes for separating the I/O thread from the parse threads.
 - [Multithreaded Parser](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser) - this wiki page gives an in-depth look at the design changes for multithreading the parser component of VW, including how the original datafile ordering is maintained in the examples.
 
