@@ -26,6 +26,11 @@ However, this design was later changed to so that the “io lines queue” was b
 Making this design change to use a ptr_queue for the “io lines queue” resulted in the performance increase for higher thread numbers we see, which is described in the [Performance wiki page](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Performance).
 
 ### Multithreading the Parser Component
+The second, and primary, major design change we made for the Parallelized Parsing project was multithreading the parser component of Vowpal Wabbit. Before making this change, the parser component was single-threaded. It read in one line of input at a time (for the text input format), parsing this line into an example and pushing it to the “examples queue” for the learner to learn with. After this change, the user can specify that Vowpal Wabbit should use multiple parse threads. If “n” parse threads are specified to be used by the user on the command line, then a vector of “n” parse threads will be created. Each parse thread will take in a line of example in parallel, and parse a line into an example and push it to the “examples queue” for the learner to learn with.
+
+This design change was motivated primarily by performance. Vowpal Wabbit is known for being an incredibly fast machine learning system. The parser is a bottleneck, slowing down Vowpal Wabbit overall and restricting the system from achieving faster performance. By multithreading the parser, we allow processes which are logically separate from each other to happen in parallel. This improves the performance of Vowpal Wabbit.
+
+This design change also has arguable benefits for design, since it follows the principle of modularizing the code so that separate components and processes are logically separated. It also gives the user more choice, allowing Vowpal Wabbit to be used flexibly and to their preferences. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#multithreaded-parser) wiki page to learn more about these benefits.
 
 ### Ensuring the Ordering of the Datafile is Maintained in Example Queue
 
