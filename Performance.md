@@ -21,6 +21,8 @@ The unmodified baseline Vowpal Wabbit version used is based on the master branch
 
 ## Description of Performance
 
+As the chart shows, with more threads used, the performance of the modified VW code improves, at some point becoming more optimal than the performance of the unmodified baseline VW code. The description of performance will be broken up by the number of parse threads specified.
+
 #### 1 to 2 Threads
 For 1 to 2 threads, there is a suboptimal performance time as compared to the unmodified baseline VW code. This is because our design changes for the Parallelized Parsing project introduced additional steps, including the creation of a separate I/O thread, that were necessary to multithread the parser. These additional steps take time. However, the performance benefits of multithreading the parser are not fully utilized with 1 to 2 threads. Therefore, the increase in time from the additional steps outweighs the performance benefit that multithreading gives.
 
@@ -38,3 +40,5 @@ For 8 or more threads, the modified VW code runs in 66% of the time of the unmod
 
 #### 11+ Threads
 After 8 or more threads, we see a plateau in the runtime of VW with the modified code for the Parallelized Parsing project. This is because my Mac’s system is probably hitting its saturation point at around 8 threads. At this point, there is enough work that a CPU core is always busy with some process. So, beyond 8 threads, we will have more and more threads that are simply waiting to get scheduled in, and more than 8 threads will not improve performance any more. Instead, performance plateaus and all greater numbers of threads will have a roughly 34% increase in performance. 
+
+The chart generated on this wiki page stops at 10 threads because of this plateau, which would show that all greater thread counts have the same performance time as around 8 threads.
