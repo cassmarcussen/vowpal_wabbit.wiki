@@ -24,4 +24,4 @@ The chart and comments about Performance are all based on performance metrics ta
 
 #### 7 to 10 Threads
 
-#### More than 10 Threads
+#### 11+ Threads
