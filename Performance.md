@@ -18,7 +18,10 @@ The chart and comments about Performance are all based on performance metrics ta
 
 ## Description of Performance
 
-write about: 1-2 threads increase + solution
-3-6 threads same perf as baseline
-7-10 threads increase in perf
-after, plateau (optimized use of resources, can't get better perf)
+#### 1 to 2 Threads
+
+#### 3 to 6 Threads
+
+#### 7 to 10 Threads
+
+#### More than 10 Threads
