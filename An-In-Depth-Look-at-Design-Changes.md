@@ -1,3 +1,12 @@
+## Navigating the "In-Depth Look at Design Changes" Section
+The wiki pages within the "In-Depth Look at Design Changes" are intended to help users and maintainers learn more about the specific processes executed and function calls made for the components modified for the Parallelized Parsing project.
+
+This section includes the following sub-pages, to assist in learning about each component individually:
+- [Separate IO Thread from Parse Threads](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Separate-IO-Thread-from-Parse-Threads) - this wiki page gives an in-depth look at the design changes for separating the I/O thread from the parse threads.
+- [Multithreaded Parser](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser) - this wiki page gives an in-depth look at the design changes for multithreading the parser component of VW, including how the original datafile ordering is maintained in the examples.
+
+These pages focus on the in-detail specifications of how each of these design changes was implemented. They also include detailed visualizations of how each component works. On this main page for the "In-Depth Look at Design Changes", we focus on how the VW flow changed on a macro-level for the Parallelized Parsing project, and some of the main motivations for the two main design changes of this project.
+
 ## Before and After Diagrams of the VW Flow 
 Below is a diagram of the flow of input reading, parsing, and learning in the VW code before and after separating the I/O to its own thread and multithreading the parser. As this diagram indicates, in the modifications to VW made for the Parallelized Parsing project, there was an emphasis on modularization, or separating out independent processes into their own modules. In the default case of one parse thread, there is one new thread created in the flow of VW after the modifications made for the project. This is the I/O thread, which reads in lines from the input file in sequence and adds them to an “io lines queue”.
 
@@ -28,12 +37,3 @@ The following are the main motivations for this change:
   - Better Utilize Resources: Extending the parser to support many threads will allow us to better utilize resources. By parallelizing the parser, the learner can therefore be more efficient at what it does
 - _Good design:_ Since the parsing of different lines of input is unrelated between lines, it is good design to allow these processes to take place in parallel when it is unnecessary for them to take place in series.
 - _Giving the user more options:_ Since the user can specify the number of parse threads through the command line option _--num_parse_threads_, this feature gives the user more options in how they specify the execution of the program they run. This gives VW an extra layer of flexibility and customization for the user.
-
-## Navigating the "In-Depth Look at Design Changes" Section
-The wiki pages within the "In-Depth Look at Design Changes" are intended to help users and maintainers learn more about the specific processes executed and function calls made for the components modified for the Parallelized Parsing project.
-
-This section includes the following sub-pages, to assist in learning about each component individually:
-- [Separate IO Thread from Parse Threads](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Separate-IO-Thread-from-Parse-Threads) - this wiki page gives an in-depth look at the design changes for separating the I/O thread from the parse threads.
-- [Multithreaded Parser](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser) - this wiki page gives an in-depth look at the design changes for multithreading the parser component of VW, including how the original datafile ordering is maintained in the examples.
-
-These pages focus on the in-detail specifications of how each of these design changes was implemented. They also include detailed visualizations of how each component works.
