@@ -58,6 +58,7 @@ Even though the learner must wait for the examples in order, even if later examp
 For an animation of how datafile ordering is maintained, please refer to the wiki page [Multithreaded Parser - Animation of How Datafile Ordering is Maintained](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser#animation-of-how-datafile-ordering-is-maintained).
 
 ## How Each Component Fits Together
+For a before-and-after diagram of how each component fits together in the reading of input, parsing, and learning, refer to the wiki page [Overview of Features - Diagram of the Input-Parse-Learn Flow](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#diagram-of-the-input-parse-learn-flow---before-and-after).
 
 ## Details about Functions
 To learn more about the details of functions created and called for the design changes, refer to the following wiki pages: 
