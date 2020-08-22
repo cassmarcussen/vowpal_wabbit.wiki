@@ -1,4 +1,4 @@
-## New Features and Reasons
+## Motivations for the New Features
 ### Separate I/O Thread
 This feature involved separating the retrieval and storing of input from the input file into its own thread. Previously, this process was encompassed in the single parse thread's flow. 
 
