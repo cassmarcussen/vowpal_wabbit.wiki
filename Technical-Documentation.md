@@ -11,7 +11,7 @@ The first goal major design change we made for the Parallelized Parsing project 
 
 The primary reason why we made this design change is because it’s a necessary step in multithreading the parser. This is because, as we multithread the parser, the reading of lines of input from the input file needs to remain single threaded. This is because file I/O in C and C++ is not thread-safe. So, if we implemented a multithreaded I/O reader, we would need to lock the functionality that reads from the input. However, the entire functionality of the I/O reader is reading from the input, so everything would be locked in the functions running in parallel. This replicates the same process of reading lines in series, with added costs and complications because of the locks and thread creation and destruction. Therefore, we must separate out I/O reading into its own thread to avoid this messy, unnecessary situation.
 
-Making this design change has other important secondary benefits. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#separate-io-thread) wiki page to learn more about these benefits, which include performance benefits and modularization of the code related to input reading and parsing.
+Making this design change has other important secondary benefits. Please see the [Overview of Design Changes](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Design-Changes#separate-io-thread) wiki page to learn more about these benefits, which include performance benefits and modularization of the code related to input reading and parsing.
 
 #### Technical Details and Iterative Improvements
 To accomplish the goal of separating out the I/O thread from the parse threads, we must do the following: 
@@ -32,7 +32,7 @@ The second, and primary, major design change we made for the Parallelized Parsin
 
 This design change was motivated primarily by performance. Vowpal Wabbit is known for being an incredibly fast machine learning system. The parser is a bottleneck, slowing down Vowpal Wabbit overall and restricting the system from achieving faster performance. By multithreading the parser, we allow processes which are logically separate from each other to happen in parallel. This improves the performance of Vowpal Wabbit.
 
-This design change also has arguable benefits for design, since it follows the principle of modularizing the code so that separate components and processes are logically separated. It also gives the user more choice, allowing Vowpal Wabbit to be used flexibly and to their preferences. Please see the [Overview of Features](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#multithreaded-parser) wiki page to learn more about these benefits.
+This design change also has arguable benefits for design, since it follows the principle of modularizing the code so that separate components and processes are logically separated. It also gives the user more choice, allowing Vowpal Wabbit to be used flexibly and to their preferences. Please see the [Overview of Design Changes](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Design-Changes#multithreaded-parser) wiki page to learn more about these benefits.
 
 #### Technical Details and Design
 To accomplish the goal of separating out the I/O thread from the parse threads, we must do the following: 
@@ -58,7 +58,7 @@ Even though the learner must wait for the examples in order, even if later examp
 For an animation of how datafile ordering is maintained, please refer to the wiki page [Multithreaded Parser - Animation of How Datafile Ordering is Maintained](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser#animation-of-how-datafile-ordering-is-maintained).
 
 ## How Each Component Fits Together
-For a before-and-after diagram of how each component fits together in the reading of input, parsing, and learning, refer to the wiki page [Overview of Features - Diagram of the Input-Parse-Learn Flow](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Features#diagram-of-the-input-parse-learn-flow---before-and-after).
+For a before-and-after diagram of how each component fits together in the reading of input, parsing, and learning, refer to the wiki page [Overview of Design Changes - Diagram of the Input-Parse-Learn Flow](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Overview-of-Design-Changes#diagram-of-the-input-parse-learn-flow---before-and-after).
 
 ## Details about Functions
 To learn more about the details of functions created and called for the design changes, refer to the following wiki pages: 
