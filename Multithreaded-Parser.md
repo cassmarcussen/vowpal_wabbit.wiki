@@ -44,7 +44,7 @@ Suppose that Parser thread 2 finishes parsing the second line of input into an e
 7) The Learner thread can now learn with Example 1.
 8) After getting Example 1, the Learner thread can now get the next example from the “examples queue”. This is Example 2, which has already been completely parsed by Parser Thread 2. Therefore, the learner can learn with Example 2 right away.
 
-#### Why These Steps Maintain Datafile Ordering
+### Why These Steps Maintain Datafile Ordering
 These steps maintain datafile ordering because of the following: 
 
 First, since a line of input is popped from the “input queue” and an unparsed, empty example is pushed to the “examples queue” atomically, the examples reserved on the “example queue” will be reserved in the correct order. Second, even if one parse thread finishes parsing a later line of input into an example before an earlier line of input is done being parsed into an example, the learner thread must always wait for the example corresponding to the earliest line of input being parsed to be completed. Therefore, even if the lines of input are parsed with different times and in different orders, the order in which the learner thread pops examples from the “examples queue” will correspond to the ordering of the lines of input in the datafile.
