@@ -17,7 +17,7 @@ Therefore, we have implemented the I/O thread’s reading from the input file wi
 
 The steps of “read[ing] a line of input” and “add[ing] the line of input to the input queue” are controlled by the ```read_input_file_ascii``` function for the ascii input format and is controlled by the ```read_input_file_binary``` function for the binary input format. ```read_input_file_ascii``` calls the ```readto``` function already implemented in VW, and ```read_input_file_binary``` calls a function ```read_all_data``` that we created to read all the data from an input file.
 
-### Flow of steps on the parse thread
+### Flow of steps on the Parse thread
 We provide below a description of the processes in the parse thread that relate to interactions with the I/O Thread. More information about how the parse threads work, what functions they call, and how we made the parser multithreaded can be found on the [Multithreaded Parser](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Multithreaded-Parser) wiki page.
 
 The flow of the parse thread is as follows: While we are not done parsing through all of the input, we wait until the input queue is non-empty, we pop a line of input from the input queue, and we parse this line of input into an example.
