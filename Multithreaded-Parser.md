@@ -26,8 +26,27 @@ At some point in the flow of the learner thread, a function is called to process
 The modified part of the learner thread for this project is primarily the ```get_example``` function in ```parser.cc``` that the learner thread calls. We modified this function to use condition variables to wait until the popped example is parsed before returning the example and proceeding.
 
 ### Examples Queue Implementation
+The examples queue is implemented using the ```ptr_queue``` class found in ```queue.h``` in the Vowpal Wabbit repository. ```ptr_queue``` is efficient, well-designed, and most importantly thread-safe. The examples queue was already implemented using the ```ptr_queue``` class prior to this project, so this was not a decision made for the purpose of multithreading the parser.
 
 ## Animation of How Datafile Ordering is Maintained
-Below is a visual of how the ordering of the datafile is preserved. 
+Below is a visual of how the ordering of the datafile is preserved, followed by a step-by-step description of this process.
 
 ![Animation of How Datafile Ordering is Maintained](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/DatafileOrdering.gif)
+
+### Steps of Maintaining Datafile Ordering
+1) Setup: Suppose the I/O Thread has read four lines of input from the input file, pushing them to the “input queue”. Suppose the example queue is currently empty (i.e. no lines of input have been parsed into examples. Suppose the user has specified that VW should use two parse threads, using the ```--num_parse_threads=2``` option on the command line.
+2) Parser thread 1 gets the first line of input to parse. It pops the first item from the “input queue”, atomically pushing an unparsed, empty example into the “examples queue”.
+3) Parser thread 1 gets the second line of input to parse. It pops the first item from the “input queue”, atomically pushing an unparsed, empty example into the “examples queue”.
+4) The Learner thread pops the first example from the “examples queue”. This example is unparsed, so the Learner thread waits on Example 1.
+Suppose that Parser thread 2 finishes parsing the second line of input into an example, which we will call Example 2. 
+5) Even though the second item in the “examples queue” is parsed, the Learner thread must still wait on Example 1, since it is the first item and is not yet fully parsed.
+6) Suppose that Parser thread 1 finishes parsing Example 1.
+7) The Learner thread can now learn with Example 1.
+8) After getting Example 1, the Learner thread can now get the next example from the “examples queue”. This is Example 2, which has already been completely parsed by Parser Thread 2. Therefore, the learner can learn with Example 2 right away.
+
+#### Why These Steps Maintain Datafile Ordering
+These steps maintain datafile ordering because of the following: 
+
+First, since a line of input is popped from the “input queue” and an unparsed, empty example is pushed to the “examples queue” atomically, the examples reserved on the “example queue” will be reserved in the correct order. Second, even if one parse thread finishes parsing a later line of input into an example before an earlier line of input is done being parsed into an example, the learner thread must always wait for the example corresponding to the earliest line of input being parsed to be completed. Therefore, even if the lines of input are parsed with different times and in different orders, the order in which the learner thread pops examples from the “examples queue” will correspond to the ordering of the lines of input in the datafile.
+
+It is crucial to maintain datafile ordering in the order that the examples are used to ensure correct output and results returned to the user.
