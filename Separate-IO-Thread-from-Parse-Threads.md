@@ -6,6 +6,8 @@ Previously, instead of popping from a queue containing input lines, the parse th
 
 ![Diagram of IO and Parse Thread](https://github.com/cassmarcussen/vw_parallelized_parsing_wiki/blob/master/I_O%20and%20Parse%20Thread%20Diagram%202.0.png)
 
+## Details on the Steps of Each Process
+
 The following content of this wiki page will elaborate on each step of the process described above. 
 
 ### Flow of steps on the IO thread
