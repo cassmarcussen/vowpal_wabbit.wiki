@@ -22,10 +22,13 @@ We provide below a description of the processes in the parse thread that relate 
 
 The flow of the parse thread is as follows: While we are not done parsing through all of the input, we wait until the input queue is non-empty, we pop a line of input from the input queue, and we parse this line of input into an example.
 
-The while loop, i.e. “while we are not done parsing through all of the input” is controlled by how the “pop” function of the VW ptr_queue is implemented. The input queue is a ptr_queue, and the ptr_queue “pop” function returns a nullptr when the input queue has size zero and a “done” flag has been set for the queue. We continue the while loop until both of these stopping conditions are true for the input queue.
+The while loop, i.e. “while we are not done parsing through all of the input” is controlled by how the “pop” function of the VW ```ptr_queue``` is implemented. The input queue is a ```ptr_queue```, and the ```ptr_queue``` “pop” function returns a nullptr when the input queue has size zero and a “done” flag has been set for the queue. We continue the while loop until both of these stopping conditions are true for the input queue.
 
-For the step of “wait[int] until the input queue is non-empty”, we also utilize the functionality of the ptr_queue’s “pop” method, which will use a condition variable to wait until the input queue has input before proceeding.
+For the step of “wait[int] until the input queue is non-empty”, we also utilize the functionality of the ```ptr_queue```’s “pop” method, which will use a condition variable to wait until the input queue has input before proceeding.
 
 The line of input will be parse on a parse thread after it is popped from the input queue. The process of parsing input into an example is handled by the ```read_features_string``` function for text input, and is handled by the ```read_cached_features``` function for cache input.
 
 In the process of designing the use of the input queue and how it is implemented, there were many iterations in the design, motivated first by a need to learn fundamental concepts in multithreaded and later by a need to improve performance and simplify design. Refer to the [Technical Documentation - Separating the I/O Thread from the Parse Threads](https://github.com/cassmarcussen/vowpal_wabbit/wiki/Technical-Documentation#technical-details-and-iterative-improvements) for more information on this iterative design process.
+
+### Input Queue Implementation
+The input queue is implemented using the ```ptr_queue``` class found in ```queue.h``` in the Vowpal Wabbit repository. We chose to eventually use ```ptr_queue``` for the input queue because ptr_queue is efficient, well-designed, and most importantly thread-safe. Also, the queue of examples to be used by the learner uses a ```ptr_queue```, so using it for the input queue helps maintain consistency in different parts of the code.
