@@ -34,3 +34,6 @@ In the process of designing the use of the input queue and how it is implemented
 
 ### Input Queue Implementation
 The input queue is implemented using the ```ptr_queue``` class found in ```queue.h``` in the Vowpal Wabbit repository. We chose to eventually use ```ptr_queue``` for the input queue because ptr_queue is efficient, well-designed, and most importantly thread-safe. Also, the queue of examples to be used by the learner uses a ```ptr_queue```, so using it for the input queue helps maintain consistency in different parts of the code.
+
+1) 
+2) 
